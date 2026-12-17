@@ -1,5 +1,5 @@
 /**
- * AXWEVI — Récupération des numéros affichés #ERROR!
+ * AXWEVI : Récupération des numéros affichés #ERROR!
  * ---------------------------------------------------------------------------
  * À n'exécuter qu'une fois, et seulement si la colonne Telephone du tableur
  * affiche #ERROR! sur certaines lignes.

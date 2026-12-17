@@ -1,4 +1,4 @@
-# Axwevi — site du restaurant
+# Axwevi : site du restaurant
 
 Site vitrine et système de réservation d'**Axwevi**, restaurant de cuisine
 béninoise revisitée à Saint Michel, Cotonou.
@@ -24,7 +24,7 @@ du HTML, du CSS et du JavaScript servis tels quels.
 ├── espace-*.html           Tableau de bord (adresse volontairement non devinable)
 ├── assets/
 │   ├── css/
-│   │   ├── tokens.css      Couleurs, typographie, espacements — partagés
+│   │   ├── tokens.css      Couleurs, typographie, espacements (partagés)
 │   │   ├── site.css        Styles de la page publique
 │   │   └── admin.css       Styles du tableau de bord
 │   └── js/
@@ -104,7 +104,7 @@ un exemple.
 `trunk: true` marque les pays dont le numéro se compose localement derrière un 0
 qui disparaît à l'international : un client français peut saisir
 `06 12 34 56 78`, le 0 est retiré et l'équipe reçoit `+33 6 12 34 56 78`. Le
-Bénin et la Côte d'Ivoire sont à `false` — leur 0 initial fait partie du numéro
+Bénin et la Côte d'Ivoire sont à `false` : leur 0 initial fait partie du numéro
 et doit être conservé.
 
 Les plats se choisissent en quantité, jusqu'à 20 parts par plat, et arrivent
@@ -115,7 +115,7 @@ liseré sur la fiche, un compteur dédié et un filtre.
 
 ## Vues du tableau de bord
 
-Le tableau de bord s'ouvre sur **les réservations du jour** — la vue de travail
+Le tableau de bord s'ouvre sur **les réservations du jour**, la vue de travail
 du service. Deux rangées de filtres se combinent :
 
 - **Période** : Aujourd'hui, Demain, 7 jours, Ce mois, Tout l'historique, plus
@@ -170,7 +170,7 @@ déjà enregistrées.
 
 Aucun paiement ne transite par le site. La commande arrive dans l'onglet
 **Commandes** du tableau de bord, et l'équipe rappelle le client pour convenir
-du règlement et de la remise — retrait à Cotonou, livraison à Cotonou ou à Paris.
+du règlement et de la remise : retrait à Cotonou, livraison à Cotonou ou à Paris.
 
 Les commandes vivent dans une feuille `Commandes` séparée des réservations, et
 une case de confirmation d'âge est obligatoire avant l'envoi.
@@ -180,8 +180,8 @@ une case de confirmation d'âge est obligatoire avant l'envoi.
 | Fichier | Portée |
 |---|---|
 | `config.js` | Réglages partagés : script, horaires, indicatifs, catalogue |
-| `nav.js` | Navigation, tiroir mobile, révélations — toutes les pages |
-| `phone.js` | Champ téléphone international — réservation et commande |
+| `nav.js` | Navigation, tiroir mobile, révélations (toutes les pages) |
+| `phone.js` | Champ téléphone international (réservation et commande) |
 | `site.js` | Page du restaurant : carte, créneaux, réservation |
 | `liqueurs.js` | Page des liqueurs : cuvées, panier, commande |
 | `admin.js` | Tableau de bord : réservations et salons VIP |

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Configuration partagée (site public + tableau de bord)
+   AXWEVI : Configuration partagée (site public + tableau de bord)
    --------------------------------------------------------------------------
    SCRIPT_URL est l'adresse du Google Apps Script qui enregistre les
    réservations dans le Google Sheet. Elle est forcément visible dans le
@@ -103,7 +103,7 @@ window.AXWEVI_CONFIG = {
     {
       cle: "Retrait",
       nom: "Retrait au restaurant",
-      detail: "Saint Michel, Cotonou — aux heures de service",
+      detail: "Saint Michel, Cotonou, aux heures de service",
       adresse: false
     },
     {

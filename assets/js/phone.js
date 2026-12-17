@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Champ téléphone international
+   AXWEVI : Champ téléphone international
    Commun au formulaire de réservation et au bon de commande.
 
    Usage :
@@ -113,7 +113,7 @@
         var max = entry.max || 15;
         if (digits.length < min || digits.length > max) {
           return (entry.pays || "Ce pays") + " : le numéro compte " +
-            expected(entry) + " — par exemple " + (entry.exemple || "") + ".";
+            expected(entry) + ", par exemple " + (entry.exemple || "") + ".";
         }
         return null;
       },

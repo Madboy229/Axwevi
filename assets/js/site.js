@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Comportements de la page publique
+   AXWEVI : Comportements de la page publique
    Dépend de config.js (chargé avant).
    ========================================================================== */
 
@@ -30,7 +30,7 @@
   tabs.forEach(function (tab, i) {
     tab.addEventListener("click", function () { selectTab(tab, false); });
 
-    // Flèches, Début et Fin — comportement attendu d'un vrai jeu d'onglets
+    // Flèches, Début et Fin : comportement attendu d'un vrai jeu d'onglets
     tab.addEventListener("keydown", function (e) {
       var next = null;
       if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
@@ -267,7 +267,7 @@
     }
 
     if (!available) {
-      placeholder.textContent = "Plus de créneau ce jour — choisissez une autre date";
+      placeholder.textContent = "Plus de créneau ce jour, choisissez une autre date";
     }
 
     // Garder le choix précédent tant qu'il reste proposé
@@ -387,7 +387,7 @@
 
       var bad = validate(data);
       if (bad) {
-        showMessage("Quelques informations manquent ou sont à corriger — voir les champs signalés.", true);
+        showMessage("Quelques informations manquent ou sont à corriger : voir les champs signalés.", true);
         var el = document.getElementById(bad);
         if (el) el.focus();
         return;
@@ -443,7 +443,7 @@
         .catch(function () {
           showMessage(
             "Votre demande n'a pas pu être envoyée. Merci de réessayer, ou de nous appeler au " +
-            CFG.PHONE_DISPLAY + " — nous prenons la réservation directement.",
+            CFG.PHONE_DISPLAY + ", nous prenons la réservation directement.",
             true
           );
         })

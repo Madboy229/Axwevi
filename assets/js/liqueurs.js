@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Page des liqueurs : cuvées, panier et bon de commande
+   AXWEVI : Page des liqueurs : cuvées, panier et bon de commande
    Dépend de config.js, nav.js et phone.js (chargés avant).
    ========================================================================== */
 
@@ -399,7 +399,7 @@
 
       var bad = validate(data);
       if (bad) {
-        showMessage("Quelques informations manquent ou sont à corriger — voir les champs signalés.", true);
+        showMessage("Quelques informations manquent ou sont à corriger : voir les champs signalés.", true);
         var el = document.getElementById(bad);
         if (el && el.focus) el.focus();
         return;
@@ -461,7 +461,7 @@
         .catch(function () {
           showMessage(
             "Votre commande n'a pas pu être envoyée. Merci de réessayer, ou de nous appeler au " +
-            CFG.PHONE_DISPLAY + " — nous la prenons directement.",
+            CFG.PHONE_DISPLAY + ", nous la prenons directement.",
             true
           );
         })

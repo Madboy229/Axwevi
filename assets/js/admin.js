@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Tableau de bord des réservations
+   AXWEVI : Tableau de bord des réservations
    Dépend de config.js (chargé avant).
 
    La clé d'accès n'est jamais écrite dans le code : elle est saisie à la
@@ -311,11 +311,11 @@
   /** « 19:30 » devient « 19h30 ». */
   var formatHour = function (value) {
     var t = timeOf(value);
-    return t ? t.replace(":", "h") : "—";
+    return t ? t.replace(":", "h") : "-";
   };
 
   var formatDate = function (value) {
-    if (!value) return "—";
+    if (!value) return "-";
     var d = new Date(value);
     if (isNaN(d.getTime())) return String(value);
     return d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" });
@@ -575,7 +575,7 @@
         // Numéro abîmé à l'écriture : le dire plutôt que d'offrir un lien mort
         var broken = document.createElement("span");
         broken.className = "card__phone card__phone--broken";
-        broken.textContent = "Numéro illisible — voir le tableur";
+        broken.textContent = "Numéro illisible, voir le tableur";
         contact.appendChild(broken);
       }
 
@@ -595,7 +595,7 @@
     grid.className = "card__grid";
     grid.appendChild(defItem("Date", formatDate(item.Date)));
     grid.appendChild(defItem("Heure d'arrivée", formatHour(item.Heure)));
-    grid.appendChild(defItem("Personnes", item.Personnes || "—"));
+    grid.appendChild(defItem("Personnes", item.Personnes || "-"));
     grid.appendChild(defItem("Table", isVip ? "Espace VIP" : "Salle"));
 
     if (!item.Telephone) {

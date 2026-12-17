@@ -1,5 +1,5 @@
 /**
- * AXWEVI — API des réservations (Google Apps Script)
+ * AXWEVI : API des réservations (Google Apps Script)
  * ---------------------------------------------------------------------------
  * À coller dans Extensions > Apps Script depuis le Google Sheet, puis à
  * déployer en Application Web (voir docs/INSTALLATION.md).
@@ -137,24 +137,24 @@ function doPost(e) {
   }
 }
 
-/** Alerte email — une panne d'envoi ne doit jamais faire échouer la réservation. */
+/** Alerte email : une panne d'envoi ne doit jamais faire échouer la réservation. */
 function notify_(data) {
   if (!NOTIFY_EMAIL) return;
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
-      subject: 'Axwevi — nouvelle réservation : ' + data.fname,
+      subject: 'Axwevi, nouvelle réservation : ' + data.fname,
       body: [
         'Nouvelle demande de réservation.',
         '',
         'Nom       : ' + (data.fname || ''),
         'Téléphone : ' + (data.fphone || ''),
-        'Email     : ' + (data.femail || '—'),
+        'Email     : ' + (data.femail || 'non précisé'),
         'Date      : ' + (data.fdate || '') + ' à ' + (data.ftime || ''),
         'Personnes : ' + (data.fguests || ''),
         'Table     : ' + (data.fvip === 'VIP' ? 'ESPACE VIP demandé' : 'Salle'),
-        'Plats     : ' + (data.fdishes || '—'),
-        'Message   : ' + (data.fmessage || '—'),
+        'Plats     : ' + (data.fdishes || 'non précisé'),
+        'Message   : ' + (data.fmessage || 'non précisé'),
         '',
         'Ouvrez le tableau de bord pour confirmer ou refuser.'
       ].join('\n')
@@ -308,24 +308,24 @@ function saveOrder_(data) {
   return jsonOut_({ ok: true, id: id });
 }
 
-/** Alerte email — une panne d'envoi ne doit pas faire échouer la commande. */
+/** Alerte email : une panne d'envoi ne doit pas faire échouer la commande. */
 function notifyOrder_(data) {
   if (!NOTIFY_EMAIL) return;
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
-      subject: 'Axwevi — commande de liqueurs : ' + data.cname,
+      subject: 'Axwevi, commande de liqueurs : ' + data.cname,
       body: [
         'Nouvelle commande de liqueurs.',
         '',
         'Nom       : ' + (data.cname || ''),
         'Téléphone : ' + (data.cphone || ''),
-        'Email     : ' + (data.cemail || '—'),
+        'Email     : ' + (data.cemail || 'non précisé'),
         'Remise    : ' + (data.cremise || ''),
-        'Adresse   : ' + (data.cadresse || '—'),
+        'Adresse   : ' + (data.cadresse || 'non précisé'),
         'Bouteilles: ' + (data.cproduits || ''),
         'Total     : ' + (data.ctotal || '') + ' FCFA',
-        'Message   : ' + (data.cmessage || '—'),
+        'Message   : ' + (data.cmessage || 'non précisé'),
         '',
         'Rappelez le client pour convenir du règlement et de la remise.'
       ].join('\n')

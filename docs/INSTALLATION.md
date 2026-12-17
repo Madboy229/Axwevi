@@ -9,13 +9,13 @@ réservations depuis la page « Espace équipe ».
 
 ---
 
-## Étape 1 — Créer le Google Sheet
+## Étape 1 : Créer le Google Sheet
 
 1. Aller sur [sheets.google.com](https://sheets.google.com) et créer une feuille vide.
 2. La nommer par exemple **Réservations Axwevi**.
 3. La laisser vide : le script crée les colonnes tout seul à la première demande.
 
-## Étape 2 — Choisir une clé d'accès
+## Étape 2 : Choisir une clé d'accès
 
 La clé protège l'accès aux réservations. Quiconque la connaît peut lire les
 noms, téléphones et emails des clients.
@@ -26,7 +26,7 @@ noms, téléphones et emails des clients.
 - La conserver dans un gestionnaire de mots de passe et ne la transmettre
   qu'aux personnes qui gèrent les réservations.
 
-## Étape 3 — Installer le script
+## Étape 3 : Installer le script
 
 1. Dans le Google Sheet : menu **Extensions > Apps Script**.
 2. Supprimer le contenu par défaut (`function myFunction() {}`).
@@ -37,13 +37,13 @@ noms, téléphones et emails des clients.
    var ADMIN_KEY = 'CHANGE_MOI_CLE_SECRETE';
    ```
    par la clé choisie à l'étape 2.
-5. Facultatif — pour recevoir un email à chaque nouvelle demande, renseigner :
+5. Facultatif : pour recevoir un email à chaque nouvelle demande, renseigner :
    ```javascript
    var NOTIFY_EMAIL = 'adresse@exemple.com';
    ```
 6. Enregistrer (icône disquette), nommer le projet « Axwevi Reservations API ».
 
-## Étape 4 — Déployer en application web
+## Étape 4 : Déployer en application web
 
 1. En haut à droite : **Déployer > Nouveau déploiement**.
 2. Cliquer sur la roue crantée à côté de « Sélectionner le type », choisir
@@ -58,10 +58,10 @@ noms, téléphones et emails des clients.
    `https://script.google.com/macros/s/XXXXXXX/exec`.
 
 > « Qui a accès : Tout le monde » signifie que l'adresse du script est
-> publique — c'est nécessaire pour qu'un visiteur puisse envoyer une demande.
+> publique : c'est nécessaire pour qu'un visiteur puisse envoyer une demande.
 > Sans la clé, elle ne permet de lire aucune réservation.
 
-## Étape 5 — Relier le site
+## Étape 5 : Relier le site
 
 Ouvrir [`assets/js/config.js`](../assets/js/config.js) et remplacer la valeur de
 `SCRIPT_URL` par l'URL copiée à l'étape 4.5 :
@@ -78,7 +78,7 @@ partagent tous les deux.
 
 Puis publier : `git add -A && git commit -m "Nouvelle URL du script" && git push`.
 
-## Étape 6 — Utiliser le tableau de bord
+## Étape 6 : Utiliser le tableau de bord
 
 1. Ouvrir la page « Espace équipe » (son adresse figure dans le README).
 2. Saisir la clé choisie à l'étape 2.

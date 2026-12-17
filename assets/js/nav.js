@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Navigation, révélations, année courante
+   AXWEVI : Navigation, révélations, année courante
    Commun à toutes les pages publiques. À charger avant le script de la page.
    ========================================================================== */
 

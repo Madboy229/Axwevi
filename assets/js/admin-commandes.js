@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Volet « Commandes » du tableau de bord
+   AXWEVI : Volet « Commandes » du tableau de bord
    Dépend de config.js et admin.js (chargés avant).
 
    admin.js expose window.AXWEVI_ADMIN une fois la clé acceptée : on s'y
@@ -50,7 +50,7 @@
   };
 
   var formatMoment = function (value) {
-    if (!value) return "—";
+    if (!value) return "-";
     var d = new Date(value);
     if (isNaN(d.getTime())) return String(value);
     return d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "long" }) +
@@ -292,7 +292,7 @@
     // Détails
     var grid = document.createElement("dl");
     grid.className = "card__grid";
-    grid.appendChild(defItem("Remise", item.Remise || "—"));
+    grid.appendChild(defItem("Remise", item.Remise || "-"));
     grid.appendChild(defItem("Bouteilles", String(bouteilles(item))));
     grid.appendChild(defItem("Reçue le", formatMoment(item.Horodatage)));
     if (item.Adresse) grid.appendChild(defItem("Adresse", item.Adresse));

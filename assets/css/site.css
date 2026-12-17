@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI — Styles de la page publique
+   AXWEVI : Styles de la page publique
    Dépend de tokens.css (à charger avant).
    ========================================================================== */
 
@@ -104,7 +104,7 @@
   color: var(--cream-50);
 }
 
-/* Bouton burger — masqué au-dessus de 900px */
+/* Bouton burger, masqué au-dessus de 900px */
 .nav__burger {
   display: none;
   width: 44px;
@@ -219,7 +219,7 @@
   .nav__links a::after { display: none; }
 }
 
-/* Verrou de défilement. `overflow: hidden` seul ne tient pas — la page
+/* Verrou de défilement. `overflow: hidden` seul ne tient pas : la page
    continue de glisser derrière le menu. On fige le corps en position fixe et
    site.js mémorise puis restitue la position exacte à la fermeture. */
 body.is-locked {
@@ -749,7 +749,7 @@ body.is-locked {
   margin-top: 2px;
 }
 
-/* Sélecteur de plats — construit par site.js à partir de la carte */
+/* Sélecteur de plats, construit par site.js à partir de la carte */
 .dish-picker {
   max-height: 300px;
   overflow-y: auto;
