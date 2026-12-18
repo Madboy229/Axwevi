@@ -79,6 +79,29 @@
   tabResas.addEventListener("click", function () { show("reservations"); });
   tabCommandes.addEventListener("click", function () { show("commandes"); });
 
+  /* « Actualiser » est commun aux deux volets. Sur les commandes, il les
+     recharge ; sur les réservations, il marque les commandes comme
+     périmées pour qu'elles soient relues à la prochaine ouverture. */
+  var refreshBtn = $("#refreshBtn");
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", function () {
+      if (viewCommandes.hidden) state.charge = false;
+      else load();
+    });
+  }
+
+  /* À la déconnexion, on oublie les commandes affichées : la session
+     suivante les relira avec sa propre clé. */
+  var logoutBtn = $("#logoutBtn");
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      state.items = [];
+      state.charge = false;
+      orderArea.innerHTML = "";
+      show("reservations");
+    });
+  }
+
   /* ---------------------------------------------------------- Chargement - */
 
   var message = function (text, isError) {
