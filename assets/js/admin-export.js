@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AXWEVI : Export des réservations et des commandes
+   AXWEVI : Export des réservations
    Dépend de config.js et admin.js (chargés avant).
 
    Deux sorties, à partir des mêmes données :
@@ -15,7 +15,6 @@
   "use strict";
 
   var CFG = window.AXWEVI_CONFIG || {};
-  var PRODUITS = CFG.PRODUITS || [];
 
   var $ = function (sel) { return document.querySelector(sel); };
 
@@ -117,39 +116,6 @@
 
   /* ------------------------------------------------- Préparer les données */
 
-  var prixDe = {};
-  PRODUITS.forEach(function (p) { prixDe[p.cle] = Number(p.prix) || 0; });
-
-  var qte = function (item, cle) {
-    var n = parseInt(item[cle], 10);
-    return isNaN(n) || n < 0 ? 0 : n;
-  };
-
-  /**
-   * Le montant est recalculé à partir des quantités et des prix du catalogue :
-   * le total reçu avec la commande vient du navigateur du client et ne fait
-   * pas foi.
-   */
-  var commandes = function (items, range) {
-    return items.map(function (it) {
-      var p = parseDate(it.Horodatage);
-      var qs = PRODUITS.map(function (pr) { return qte(it, pr.cle); });
-      var montant = PRODUITS.reduce(function (sum, pr, i) { return sum + qs[i] * prixDe[pr.cle]; }, 0);
-      var detail = PRODUITS.map(function (pr, i) {
-        return qs[i] ? pr.nom.replace(/^Axwevi\s+/i, "") + " × " + qs[i] : "";
-      }).filter(Boolean).join(", ");
-      return {
-        quand: p, cle: sortKey(p), nom: clean(it.Nom), tel: phone(it.Telephone),
-        email: clean(it.Email), remise: clean(it.Remise), adresse: clean(it.Adresse),
-        qs: qs, bouteilles: qs.reduce(function (a, b) { return a + b; }, 0),
-        montant: montant, detail: detail, message: clean(it.Message),
-        statut: clean(it.Statut) || "En attente"
-      };
-    }).filter(function (c) {
-      return inRange(c.quand, range);
-    }).sort(function (a, b) { return a.cle < b.cle ? -1 : 1; });
-  };
-
   var reservations = function (items, range) {
     return items.map(function (it) {
       var p = parseDate(it.Date), t = parseTime(it.Heure);
@@ -171,24 +137,6 @@
   };
 
   /** Chiffres de synthèse, communs au PDF et à la feuille « Bilan ». */
-  var bilanCommandes = function (list) {
-    var actives = list.filter(function (c) { return c.statut !== "Annulée"; });
-    var parCuvee = PRODUITS.map(function (pr, i) {
-      return { nom: pr.nom, n: actives.reduce(function (s, c) { return s + c.qs[i]; }, 0) };
-    });
-    return {
-      total: list.length,
-      bouteilles: actives.reduce(function (s, c) { return s + c.bouteilles; }, 0),
-      montant: actives.reduce(function (s, c) { return s + c.montant; }, 0),
-      livre: list.filter(function (c) { return c.statut === "Livrée"; })
-        .reduce(function (s, c) { return s + c.montant; }, 0),
-      parCuvee: parCuvee,
-      statuts: ["En attente", "Confirmée", "Livrée", "Annulée"].map(function (s) {
-        return { s: s, n: count(list, s) };
-      })
-    };
-  };
-
   var bilanReservations = function (list) {
     var actives = list.filter(function (r) { return r.statut !== "Refusée"; });
     return {
@@ -201,8 +149,7 @@
     };
   };
 
-  var STATUT_LABEL = { "En attente": "À traiter", "Confirmée": "Confirmée", "Livrée": "Livrée",
-                       "Annulée": "Annulée", "Refusée": "Refusée" };
+  var STATUT_LABEL = { "En attente": "À traiter", "Confirmée": "Confirmée", "Refusée": "Refusée" };
 
   /* ------------------------------------------------------- Rapport PDF --- */
 
@@ -213,7 +160,7 @@
     return n;
   };
 
-  var buildReport = function (kind, list, periode) {
+  var buildReport = function (list, periode) {
     var root = el("div", "report");
     root.id = "printReport";
 
@@ -228,8 +175,7 @@
     head.appendChild(meta);
     root.appendChild(head);
 
-    root.appendChild(el("h1", "report__title",
-      kind === "commandes" ? "Commandes de liqueurs" : "Réservations"));
+    root.appendChild(el("h1", "report__title", "Réservations"));
     root.appendChild(el("p", "report__period", periode));
 
     var stats = el("div", "report__stats");
@@ -259,44 +205,7 @@
       table.appendChild(cg);
     };
 
-    if (kind === "commandes") {
-      var b = bilanCommandes(list);
-      stat(String(b.total), b.total > 1 ? "commandes" : "commande");
-      stat(String(b.bouteilles), b.bouteilles > 1 ? "bouteilles" : "bouteille");
-      stat(fcfa(b.montant), "commandé, hors annulations");
-      stat(fcfa(b.livre), "livré");
-      root.appendChild(stats);
-
-      var detail = el("div", "report__split");
-      var cuv = el("p", null, "Par cuvée : " + b.parCuvee.map(function (c) {
-        return c.nom.replace(/^Axwevi\s+/i, "") + " " + c.n;
-      }).join(" · "));
-      var st = el("p", null, "Par statut : " + b.statuts.map(function (x) {
-        return (STATUT_LABEL[x.s] || x.s) + " " + x.n;
-      }).join(" · "));
-      detail.appendChild(cuv); detail.appendChild(st);
-      root.appendChild(detail);
-
-      widths(["11%", "19%", "17%", "19%", "14%", "9%", "11%"]);
-      ["Reçue le", "Client", "Téléphone", "Remise", "Bouteilles", "FCFA", "Statut"]
-        .forEach(function (h, i) { addHead(h, i === 5 ? "num" : null); });
-      list.forEach(function (c) {
-        var tr = el("tr");
-        var quand = cell(tr, c.quand ? dateFr(c.quand) : "-", "nowrap");
-        if (c.quand) quand.appendChild(el("span", "report__sub", hourFr(c.quand)));
-        var who = cell(tr, c.nom || "-", "strong");
-        if (c.message) who.appendChild(el("span", "report__sub", c.message));
-        cell(tr, c.tel || "-", "nowrap");
-        var rem = cell(tr, c.remise || "-");
-        if (c.adresse) rem.appendChild(el("span", "report__sub", c.adresse));
-        cell(tr, c.detail || "-");
-        cell(tr, fcfa(c.montant).replace(/\u00a0FCFA$/, ""), "num nowrap");
-        statutCell(tr, c.statut);
-        tbody.appendChild(tr);
-      });
-      note = "Montants calculés à partir des quantités commandées et des prix du catalogue. " +
-        "Les commandes annulées sont listées mais exclues des totaux.";
-    } else {
+    {
       var r = bilanReservations(list);
       stat(String(r.total), r.total > 1 ? "réservations" : "réservation");
       stat(String(r.couverts), r.couverts > 1 ? "couverts" : "couvert");
@@ -336,8 +245,7 @@
     if (list.length) {
       root.appendChild(table);
     } else {
-      root.appendChild(el("p", "report__empty",
-        kind === "commandes" ? "Aucune commande sur cette période." : "Aucune réservation sur cette période."));
+      root.appendChild(el("p", "report__empty", "Aucune réservation sur cette période."));
     }
 
     root.appendChild(el("p", "report__note", note));
@@ -347,10 +255,10 @@
     return root;
   };
 
-  var printReport = function (kind, list, periode, fileBase) {
+  var printReport = function (list, periode, fileBase) {
     var old = document.getElementById("printReport");
     if (old) old.remove();
-    document.body.appendChild(buildReport(kind, list, periode));
+    document.body.appendChild(buildReport(list, periode));
 
     // Le titre de la page devient le nom proposé pour le fichier PDF
     var title = document.title;
@@ -580,43 +488,6 @@
 
   var T = function (v) { return { v: v, s: X.texte }; };
 
-  var sheetsCommandes = function (list, periode) {
-    var b = bilanCommandes(list);
-    var cols = [{ label: "Reçue le", w: 17 }, { label: "Client", w: 22 }, { label: "Téléphone", w: 18 },
-                { label: "E-mail", w: 24 }, { label: "Remise", w: 22 }, { label: "Adresse", w: 34 }]
-      .concat(PRODUITS.map(function (p) { return { label: p.nom.replace(/^Axwevi\s+/i, ""), w: 11 }; }))
-      .concat([{ label: "Bouteilles", w: 11 }, { label: "Montant", w: 15 },
-               { label: "Statut", w: 13 }, { label: "Message", w: 34 }]);
-    var rows = list.map(function (c) {
-      return [c.quand ? { v: excelSerial(c.quand), s: X.dateheure } : T("")]
-        .concat([T(c.nom), T(c.tel), T(c.email), T(c.remise), T(c.adresse)])
-        .concat(c.qs.map(function (q) { return { v: q, s: X.entier }; }))
-        .concat([{ v: c.bouteilles, s: X.entier }, { v: c.montant, s: X.montant },
-                 { v: STATUT_LABEL[c.statut] || c.statut, s: X.centre }, T(c.message)]);
-    });
-    var totals = [{ v: "Total, hors annulations", s: X.totalLib }];
-    for (var i = 1; i < 6; i++) totals.push({ v: "", s: X.totalLib });
-    b.parCuvee.forEach(function (c) { totals.push({ v: c.n, s: X.totalEntier }); });
-    totals.push({ v: b.bouteilles, s: X.totalEntier }, { v: b.montant, s: X.totalMontant },
-                { v: "", s: X.totalLib }, { v: "", s: X.totalLib });
-    if (list.length) rows.push(totals);
-
-    var bilanRows = [
-      [T("Commandes"), { v: b.total, s: X.entier }],
-      [T("Bouteilles, hors annulations"), { v: b.bouteilles, s: X.entier }],
-      [T("Montant commandé, hors annulations"), { v: b.montant, s: X.montant }],
-      [T("Montant livré"), { v: b.livre, s: X.montant }]
-    ].concat(b.parCuvee.map(function (c) { return [T("Bouteilles " + c.nom), { v: c.n, s: X.entier }]; }))
-     .concat(b.statuts.map(function (x) { return [T("Statut : " + (STATUT_LABEL[x.s] || x.s)), { v: x.n, s: X.entier }]; }));
-
-    var sous = capital(periode) + " · exporté le " + nowLabel();
-    return [
-      { nom: "Commandes", titre: "Axwevi · Commandes de liqueurs", sousTitre: sous, cols: cols, rows: rows, figer: true },
-      { nom: "Bilan", titre: "Axwevi · Bilan des commandes", sousTitre: sous,
-        cols: [{ label: "Indicateur", w: 40 }, { label: "Valeur", w: 18 }], rows: bilanRows }
-    ];
-  };
-
   var sheetsReservations = function (list, periode) {
     var b = bilanReservations(list);
     var cols = [{ label: "Date", w: 12 }, { label: "Heure", w: 8 }, { label: "Client", w: 22 },
@@ -710,9 +581,6 @@
   };
 
   exportBtn.addEventListener("click", function () {
-    var onOrders = !$("#viewCommandes").hidden;
-    var radio = dialog.querySelector('input[name="exportKind"][value="' + (onOrders ? "commandes" : "reservations") + '"]');
-    if (radio) radio.checked = true;
     if (!monthField.value) monthField.value = currentMonth();
     if (!dateField.value) dateField.value = todayIso();
     syncPick();
@@ -751,27 +619,25 @@
     var api = window.AXWEVI_ADMIN;
     if (!api || !api.estConnecte()) { setStatus("Reconnectez-vous puis réessayez.", true); return; }
 
-    var kind = choice("exportKind") || "reservations";
     var per = readPeriod();
     if (per.error) { setStatus(per.error, true); return; }
     var periode = per.label;
-    var nomType = kind === "commandes" ? "Commandes" : "Réservations";
-    var fileBase = "Axwevi - " + nomType + " - " + per.file;
+    var fileBase = "Axwevi - Réservations - " + per.file;
 
     pdfBtn.disabled = xlsxBtn.disabled = true;
     setStatus("Préparation du document…");
 
-    api.call({ action: kind === "commandes" ? "orders" : "list" })
+    api.call({ action: "list" })
       .then(function (res) {
         if (!res || res.ok !== true) throw new Error("réponse");
-        var list = kind === "commandes" ? commandes(res.items || [], per.range) : reservations(res.items || [], per.range);
+        var list = reservations(res.items || [], per.range);
 
         if (format === "pdf") {
           if (dialog.close) dialog.close();
-          printReport(kind, list, capital(periode), fileBase);
+          printReport(list, capital(periode), fileBase);
           setStatus("");
         } else {
-          var sheets = kind === "commandes" ? sheetsCommandes(list, periode) : sheetsReservations(list, periode);
+          var sheets = sheetsReservations(list, periode);
           download(zip(workbookFiles(sheets, fileBase)), fileBase + ".xlsx");
           setStatus("Fichier téléchargé : " + fileBase + ".xlsx");
         }

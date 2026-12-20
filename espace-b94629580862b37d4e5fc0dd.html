@@ -19,7 +19,7 @@
 
 <link rel="stylesheet" href="assets/css/tokens.css?v=20261217a">
 <link rel="stylesheet" href="assets/css/admin.css?v=20261217a">
-<link rel="stylesheet" href="assets/css/admin-export.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/admin-export.css?v=20261220a">
 </head>
 <body>
 
@@ -54,11 +54,6 @@
         <button class="chip" id="exportBtn" type="button">Exporter</button>
         <button class="chip" id="logoutBtn" type="button">Se déconnecter</button>
       </div>
-    </div>
-
-    <div class="switch" role="tablist" aria-label="Que consulter">
-      <button class="switch__btn" id="tabResas" type="button" role="tab" aria-selected="true">Réservations</button>
-      <button class="switch__btn" id="tabCommandes" type="button" role="tab" aria-selected="false">Commandes</button>
     </div>
 
     <div id="viewResas">
@@ -125,41 +120,6 @@
     <div id="listArea" aria-live="polite"></div>
     </div><!-- /viewResas -->
 
-    <div id="viewCommandes" hidden>
-      <div class="stats">
-        <div class="stat">
-          <div class="stat__value" id="cmdTotal">0</div>
-          <div class="stat__label">Commandes</div>
-        </div>
-        <div class="stat">
-          <div class="stat__value" id="cmdAttente">0</div>
-          <div class="stat__label">À rappeler</div>
-        </div>
-        <div class="stat">
-          <div class="stat__value" id="cmdBouteilles">0</div>
-          <div class="stat__label">Bouteilles</div>
-        </div>
-        <div class="stat stat--vip">
-          <div class="stat__value" id="cmdMontant">0</div>
-          <div class="stat__label">Francs CFA</div>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <span class="toolbar__label">Statut</span>
-        <button class="chip" data-order-filter="all" type="button" aria-pressed="true">Toutes</button>
-        <button class="chip" data-order-filter="En attente" type="button" aria-pressed="false">À rappeler</button>
-        <button class="chip" data-order-filter="Confirmée" type="button" aria-pressed="false">Confirmées</button>
-        <button class="chip" data-order-filter="Livrée" type="button" aria-pressed="false">Livrées</button>
-        <button class="chip" data-order-filter="Annulée" type="button" aria-pressed="false">Annulées</button>
-
-        <label class="visually-hidden" for="orderSearch">Rechercher une commande</label>
-        <input class="toolbar__search" id="orderSearch" type="search"
-               placeholder="Rechercher un nom, un numéro…">
-      </div>
-
-      <div id="orderArea" aria-live="polite"></div>
-    </div><!-- /viewCommandes -->
   </div>
 </div>
 
@@ -167,15 +127,7 @@
 <dialog class="export" id="exportDialog" aria-labelledby="exportTitle">
   <div class="export__body">
     <h2 id="exportTitle">Exporter</h2>
-    <p class="export__intro">Un document propre, prêt à lire, imprimer ou archiver.</p>
-
-    <fieldset>
-      <legend>Contenu</legend>
-      <div class="export__options">
-        <label class="export__option"><input type="radio" name="exportKind" value="reservations" checked> Réservations</label>
-        <label class="export__option"><input type="radio" name="exportKind" value="commandes"> Commandes de liqueurs</label>
-      </div>
-    </fieldset>
+    <p class="export__intro">Les réservations, en un document propre à lire, imprimer ou archiver.</p>
 
     <fieldset>
       <legend>Période</legend>
@@ -192,7 +144,7 @@
         <input class="export__month" type="month" id="exportMonth">
         <span class="export__week" id="exportWeek"></span>
       </div>
-      <p class="export__hint">Réservations : selon la date du repas. Commandes : selon la date de la commande.</p>
+      <p class="export__hint">Les réservations sont classées selon la date du repas.</p>
     </fieldset>
 
     <div class="export__actions">
@@ -207,7 +159,6 @@
 
 <script src="assets/js/config.js?v=20261217a"></script>
 <script src="assets/js/admin.js?v=20261217a"></script>
-<script src="assets/js/admin-commandes.js?v=20261218a"></script>
-<script src="assets/js/admin-export.js?v=20261219a"></script>
+<script src="assets/js/admin-export.js?v=20261220a"></script>
 </body>
 </html>
