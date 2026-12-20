@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Axwévi liqueurs, démonstration</title>
+<meta name="description" content="Démonstration de la boutique des liqueurs artisanales Axwévi : Édition, Collection et Miniature.">
+<meta name="theme-color" content="#d09c70">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%233a1a0d'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f4e7d4' text-anchor='middle'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/liqueurs-demo.css?v=20261220a">
+</head>
+<body>
+
+<!-- Vérification de l'âge -->
+<section class="gate" id="gate" aria-labelledby="gateTitle">
+  <div class="gate__inner">
+    <img class="gate__logo" src="assets/img/liqueurs/logo-creme.png" alt="Axwévi" width="110" height="35">
+    <h1 class="gate__title" id="gateTitle">Ce site vend des liqueurs.</h1>
+    <p class="gate__question">Avez-vous 18 ans ou plus&nbsp;?</p>
+    <button class="btn btn--camel" type="button" id="gateYes">Oui, entrer</button>
+    <button class="btn btn--outline-light" type="button" id="gateNo">Non, j'ai moins de 18 ans</button>
+    <p class="gate__legal">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+  </div>
+</section>
+
+<section class="gate gate--refused" id="refused" hidden aria-labelledby="refusedTitle">
+  <div class="gate__inner">
+    <h1 class="gate__title" id="refusedTitle">Revenez nous voir à votre majorité.</h1>
+    <p class="gate__text">La vente d'alcool est interdite aux mineurs. Le restaurant, lui, vous accueille à tout âge.</p>
+    <a class="btn btn--cream" href="index.html">Voir le restaurant</a>
+  </div>
+</section>
+
+<div class="shop" id="shop" hidden>
+  <header class="top">
+    <p class="top__legal">Vente réservée aux personnes majeures</p>
+    <div class="top__bar">
+      <a class="top__logo" href="#ouverture" aria-label="Axwévi, haut de page">
+        <img src="assets/img/liqueurs/logo-noir.png" alt="Axwévi" width="104" height="33">
+      </a>
+      <a class="cart" href="#commande" aria-label="Voir ma commande, 0 article" id="cartLink">
+        <svg class="cart__icon" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+          <path d="M4.5 8.5h15l-1.2 12h-12.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="cart__badge" id="cartBadge" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="opening" id="ouverture">
+      <div class="opening__text">
+        <p class="eyebrow">Liqueurs artisanales de Cotonou</p>
+        <h1 class="opening__title">Des épices, des plantes et des fruits secs d'ici, longtemps macérés.</h1>
+        <p class="opening__lead">Choisissez à la couleur. Chaque verre ci-dessous monte à la contenance de sa bouteille.</p>
+      </div>
+      <nav class="volumes" aria-label="Les trois cuvées">
+        <a class="volume volume--edition" href="#edition">
+          <span class="volume__name">Édition</span><span class="volume__size">70 cl</span>
+          <span class="volume__liquid"><span class="volume__price">25 000 F</span></span>
+        </a>
+        <a class="volume volume--collection" href="#collection">
+          <span class="volume__name">Collection</span><span class="volume__size">50 cl</span>
+          <span class="volume__liquid"><span class="volume__price">25 000 F</span></span>
+        </a>
+        <a class="volume volume--miniature" href="#miniature">
+          <span class="volume__name">Miniature</span><span class="volume__size">90 ml</span>
+          <span class="volume__liquid"><span class="volume__price">4 500 F</span></span>
+        </a>
+      </nav>
+    </section>
+
+    <article class="cuvee cuvee--edition" id="edition" data-product="E">
+      <header class="cuvee__head">
+        <p class="cuvee__format">70 cl · coffret</p>
+        <h2 class="cuvee__name">Édition</h2>
+      </header>
+      <picture class="cuvee__photo" style="--pos:50% 67%">
+        <source srcset="assets/img/liqueurs/edition.webp" type="image/webp">
+        <img src="assets/img/liqueurs/edition.jpg" alt="Bouteille Axwévi Édition posée sur une table, à côté d'un verre" width="800" height="1200" loading="lazy">
+      </picture>
+      <div class="cuvee__body">
+        <p class="cuvee__note">Notes délicates de caramel</p>
+        <p class="cuvee__desc">Une cuvée aux notes délicates de caramel, offrant une texture ronde et généreuse en bouche. Une expression chaleureuse et gourmande, pensée pour une dégustation tout en douceur.</p>
+        <dl class="details">
+          <div><dt>Arômes</dt><dd>Caramel</dd></div>
+          <div><dt>En bouche</dt><dd>Ronde et généreuse</dd></div>
+          <div><dt>Format</dt><dd>70 cl, en coffret</dd></div>
+          <div><dt>Degré d'alcool</dt><dd>À fournir</dd></div>
+        </dl>
+        <div class="buy">
+          <p class="buy__price">25 000 FCFA</p>
+          <div class="buy__actions">
+            <div class="qty" role="group" aria-label="Quantité d'Édition">
+              <button type="button" class="qty__btn" data-step="-1" aria-label="Retirer une Édition">−</button>
+              <output class="qty__value" aria-live="polite">0</output>
+              <button type="button" class="qty__btn" data-step="1" aria-label="Ajouter une Édition">+</button>
+            </div>
+            <button type="button" class="btn btn--add" data-add>Ajouter</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cuvee cuvee--collection" id="collection" data-product="C">
+      <header class="cuvee__head">
+        <p class="cuvee__format">50 cl · coffret</p>
+        <h2 class="cuvee__name">Collection</h2>
+      </header>
+      <picture class="cuvee__photo" style="--pos:50% 80%">
+        <source srcset="assets/img/liqueurs/collection.webp" type="image/webp">
+        <img src="assets/img/liqueurs/collection.jpg" alt="Bouteille Axwévi Collection, longue et fine, devant un fond rouge" width="800" height="1200" loading="lazy">
+      </picture>
+      <div class="cuvee__body">
+        <p class="cuvee__note">Notes d'agrumes, amertume affirmée</p>
+        <p class="cuvee__desc">Une cuvée aux notes d'agrumes, portée par une amertume affirmée qui lui confère caractère et longueur en bouche. Une expression plus vive et structurée, destinée aux amateurs de profils aromatiques francs et élégants.</p>
+        <dl class="details">
+          <div><dt>Arômes</dt><dd>Agrumes, amertume affirmée</dd></div>
+          <div><dt>En bouche</dt><dd>Vive et structurée</dd></div>
+          <div><dt>Format</dt><dd>50 cl, en coffret</dd></div>
+          <div><dt>Degré d'alcool</dt><dd>À fournir</dd></div>
+        </dl>
+        <div class="buy">
+          <p class="buy__price">25 000 FCFA</p>
+          <div class="buy__actions">
+            <div class="qty" role="group" aria-label="Quantité de Collection">
+              <button type="button" class="qty__btn" data-step="-1" aria-label="Retirer une Collection">−</button>
+              <output class="qty__value" aria-live="polite">0</output>
+              <button type="button" class="qty__btn" data-step="1" aria-label="Ajouter une Collection">+</button>
+            </div>
+            <button type="button" class="btn btn--add" data-add>Ajouter</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="cuvee cuvee--miniature" id="miniature" data-product="M">
+      <header class="cuvee__head">
+        <p class="cuvee__format">90 ml</p>
+        <h2 class="cuvee__name">Miniature</h2>
+      </header>
+      <picture class="cuvee__photo" style="--pos:50% 80%">
+        <source srcset="assets/img/liqueurs/miniature.webp" type="image/webp">
+        <img src="assets/img/liqueurs/miniature.jpg" alt="Petite bouteille Axwévi Miniature à côté d'un verre de dégustation" width="800" height="1199" loading="lazy">
+      </picture>
+      <div class="cuvee__body">
+        <p class="cuvee__note">Pour découvrir ou offrir</p>
+        <p class="cuvee__desc">Le format miniature pour découvrir ou offrir l'univers Axwévi. Une invitation à l'expérience, dans un format élégant et pratique pour le voyage.</p>
+        <dl class="details">
+          <div><dt>Usage</dt><dd>Découvrir ou offrir</dd></div>
+          <div><dt>Format</dt><dd>90 ml</dd></div>
+          <div><dt>Degré d'alcool</dt><dd>À fournir</dd></div>
+        </dl>
+        <div class="buy">
+          <p class="buy__price">4 500 FCFA</p>
+          <div class="buy__actions">
+            <div class="qty" role="group" aria-label="Quantité de Miniature">
+              <button type="button" class="qty__btn" data-step="-1" aria-label="Retirer une Miniature">−</button>
+              <output class="qty__value" aria-live="polite">0</output>
+              <button type="button" class="qty__btn" data-step="1" aria-label="Ajouter une Miniature">+</button>
+            </div>
+            <button type="button" class="btn btn--add" data-add>Ajouter</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="order" id="commande" aria-labelledby="orderTitle">
+      <div class="order__inner">
+        <h2 class="order__title" id="orderTitle">Votre commande</h2>
+        <p class="order__lead">Rien à payer sur ce site. Laissez votre numéro&nbsp;: l'équipe vous rappelle pour le règlement et la remise.</p>
+
+        <div class="recap" aria-live="polite">
+          <p class="recap__empty" id="recapEmpty">Votre panier est vide. Choisissez une liqueur plus haut.</p>
+          <ul class="recap__lines" id="recapLines"></ul>
+          <p class="recap__total" id="recapTotal" hidden><span>Total</span><span id="recapTotalValue">0 FCFA</span></p>
+        </div>
+
+        <form class="form" id="orderForm" novalidate>
+          <div class="field">
+            <label class="field__label" for="fname">Nom complet</label>
+            <input class="field__input" id="fname" name="fname" type="text" autocomplete="name" placeholder="Votre nom" maxlength="80" aria-describedby="err-fname">
+            <p class="field__error" id="err-fname" hidden>Indiquez votre nom.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="fphone">Téléphone</label>
+            <input class="field__input" id="fphone" name="fphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01 61 54 41 99" maxlength="20" aria-describedby="err-fphone">
+            <p class="field__error" id="err-fphone" hidden>Indiquez un numéro valide, au moins 8 chiffres.</p>
+          </div>
+
+          <fieldset class="field options">
+            <legend class="field__label">Retrait ou livraison</legend>
+            <label class="option">
+              <input type="radio" name="remise" value="retrait" checked>
+              <span class="option__text"><span class="option__title">Retrait au restaurant</span></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="remise" value="cotonou">
+              <span class="option__text"><span class="option__title">Livraison à Cotonou</span><span class="option__hint">Frais convenus à l'appel, selon le quartier</span></span>
+            </label>
+            <label class="option">
+              <input type="radio" name="remise" value="paris">
+              <span class="option__text"><span class="option__title">Livraison à Paris</span><span class="option__hint">Délai et frais confirmés à l'appel</span></span>
+            </label>
+          </fieldset>
+
+          <div class="field" id="addressField" hidden>
+            <label class="field__label" for="faddress">Adresse de livraison</label>
+            <input class="field__input" id="faddress" name="faddress" type="text" autocomplete="street-address" placeholder="Quartier, rue, repère" maxlength="160" aria-describedby="err-faddress">
+            <p class="field__error" id="err-faddress" hidden>Indiquez l'adresse de livraison.</p>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="fage" name="fage" aria-describedby="err-fage">
+            <span>J'ai 18 ans ou plus.</span>
+          </label>
+          <p class="field__error" id="err-fage" hidden>Cochez la case pour confirmer que vous avez 18 ans ou plus.</p>
+          <p class="field__error" id="err-cart" hidden>Votre panier est vide : ajoutez au moins une bouteille.</p>
+
+          <button class="btn btn--camel btn--block" type="submit">Envoyer la commande</button>
+          <p class="form__demo">Version de démonstration : aucune commande n'est réellement envoyée.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__inner">
+      <img class="foot__logo" src="assets/img/liqueurs/logo-creme.png" alt="Axwévi" width="95" height="30" loading="lazy">
+      <p class="foot__contacts">
+        <a href="tel:+2290161544199">+229 01 61 54 41 99</a>
+        <a href="https://wa.me/2290161544199" rel="noopener">Écrire sur WhatsApp</a>
+      </p>
+      <p class="foot__legal">L'abus d'alcool est dangereux pour la santé, à consommer avec modération. Vente interdite aux mineurs.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- Confirmation -->
+<section class="done" id="done" hidden aria-labelledby="doneTitle" tabindex="-1">
+  <div class="done__inner">
+    <p class="eyebrow">Commande reçue</p>
+    <h1 class="done__title" id="doneTitle">Merci. On vous rappelle sous 24&nbsp;h.</h1>
+    <p class="done__text">Au téléphone, l'équipe confirmera avec vous le règlement et la remise.</p>
+    <dl class="done__summary">
+      <div><dt>Bouteilles</dt><dd id="doneCount">0</dd></div>
+      <div><dt>Total</dt><dd id="doneTotal">0 FCFA</dd></div>
+      <div><dt>Remise</dt><dd id="doneRemise">Retrait au restaurant</dd></div>
+    </dl>
+    <button class="btn btn--dark btn--block" type="button" id="doneBack">Retour aux liqueurs</button>
+  </div>
+</section>
+
+<!-- Fenêtre après un ajout -->
+<dialog class="added" id="added" aria-labelledby="addedTitle">
+  <h2 class="added__title" id="addedTitle">Ajouté à votre commande</h2>
+  <p class="added__text">Rien n'est payé en ligne : vous laisserez votre numéro en bas de page.</p>
+  <button class="btn btn--dark btn--block" type="button" id="addedSee">Voir ma commande</button>
+  <button class="btn btn--outline-dark btn--block" type="button" id="addedClose">Continuer mes achats</button>
+</dialog>
+
+<script src="assets/js/liqueurs-demo.js?v=20261220a"></script>
+</body>
+</html>
