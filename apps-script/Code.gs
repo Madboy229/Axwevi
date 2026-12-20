@@ -37,6 +37,26 @@ var ORDERS_SHEET = 'Commandes';
 // ici aussi, à la fin, pour ne pas décaler l'historique.
 var PRODUIT_CLES = ['Edition', 'Collection', 'Miniature'];
 
+// Prix de référence, en FCFA. Le total est recalculé ici : celui qu'envoie le
+// navigateur peut être modifié par n'importe qui et n'est jamais utilisé.
+// Un changement de prix dans config.js doit être reporté ici, puis redéployé.
+var CATALOGUE = {
+  Edition:    { nom: 'Axwevi Édition',    prix: 25000 },
+  Collection: { nom: 'Axwevi Collection', prix: 25000 },
+  Miniature:  { nom: 'Axwevi Miniature',  prix: 4500 }
+};
+
+// Modes de remise acceptés (mêmes libellés que REMISES dans config.js).
+// La valeur dit si une adresse est obligatoire.
+var REMISES_OK = {
+  'Retrait au restaurant': false,
+  'Livraison à Cotonou': true,
+  'Livraison à Paris': true
+};
+
+// Plafond par référence, identique à MAX_PAR_PRODUIT dans config.js
+var MAX_PAR_PRODUIT = 24;
+
 var ORDER_HEADERS = ['ID', 'Horodatage', 'Nom', 'Telephone', 'Email', 'Remise',
                      'Adresse', 'Edition', 'Collection', 'Miniature',
                      'Total', 'Produits', 'Message', 'Statut'];
@@ -264,7 +284,7 @@ function getOrdersSheet_() {
 function qte_(data, cle) {
   var n = parseInt(data['q' + cle], 10);
   if (isNaN(n) || n < 0) return 0;
-  return Math.min(n, 99);
+  return Math.min(n, MAX_PAR_PRODUIT);
 }
 
 function saveOrder_(data) {
@@ -272,17 +292,37 @@ function saveOrder_(data) {
     return jsonOut_({ ok: false, error: 'Nom et téléphone obligatoires' });
   }
 
-  var total = 0;
+  var bouteilles = 0;
+  var montant = 0;
+  var lignes = [];
   var quantites = PRODUIT_CLES.map(function (cle) {
     var n = qte_(data, cle);
-    total += n;
+    if (n > 0) {
+      bouteilles += n;
+      montant += n * CATALOGUE[cle].prix;
+      lignes.push(n + ' × ' + CATALOGUE[cle].nom);
+    }
     return n;
   });
 
   // Une commande sans bouteille n'a pas de sens
-  if (total === 0) {
+  if (bouteilles === 0) {
     return jsonOut_({ ok: false, error: 'Aucune bouteille commandée' });
   }
+
+  var remise = String(data.cremise || '');
+  if (!REMISES_OK.hasOwnProperty(remise)) {
+    return jsonOut_({ ok: false, error: 'Mode de remise inconnu' });
+  }
+  var adresse = REMISES_OK[remise] ? String(data.cadresse || '').trim() : '';
+  if (REMISES_OK[remise] && !adresse) {
+    return jsonOut_({ ok: false, error: 'Adresse de livraison obligatoire' });
+  }
+
+  // Valeurs calculées ici, jamais reprises du navigateur
+  data.ctotal = String(montant);
+  data.cproduits = lignes.join(', ');
+  data.cadresse = adresse;
 
   var sheet = getOrdersSheet_();
   var id = Utilities.getUuid();
@@ -293,10 +333,10 @@ function saveOrder_(data) {
     clean_(data.cname),
     clean_(data.cphone),
     clean_(data.cemail),
-    clean_(data.cremise),
-    clean_(data.cadresse)
+    remise,
+    clean_(adresse)
   ].concat(quantites).concat([
-    clean_(data.ctotal),
+    montant,
     clean_(data.cproduits),
     clean_(data.cmessage),
     'En attente'
