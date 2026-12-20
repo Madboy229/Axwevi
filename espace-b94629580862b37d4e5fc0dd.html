@@ -19,6 +19,7 @@
 
 <link rel="stylesheet" href="assets/css/tokens.css?v=20261217a">
 <link rel="stylesheet" href="assets/css/admin.css?v=20261217a">
+<link rel="stylesheet" href="assets/css/admin-export.css?v=20261219a">
 </head>
 <body>
 
@@ -50,6 +51,7 @@
       </div>
       <div class="dash__actions">
         <button class="chip" id="refreshBtn" type="button">Actualiser</button>
+        <button class="chip" id="exportBtn" type="button">Exporter</button>
         <button class="chip" id="logoutBtn" type="button">Se déconnecter</button>
       </div>
     </div>
@@ -161,8 +163,51 @@
   </div>
 </div>
 
+<!-- ====================== EXPORT ====================== -->
+<dialog class="export" id="exportDialog" aria-labelledby="exportTitle">
+  <div class="export__body">
+    <h2 id="exportTitle">Exporter</h2>
+    <p class="export__intro">Un document propre, prêt à lire, imprimer ou archiver.</p>
+
+    <fieldset>
+      <legend>Contenu</legend>
+      <div class="export__options">
+        <label class="export__option"><input type="radio" name="exportKind" value="reservations" checked> Réservations</label>
+        <label class="export__option"><input type="radio" name="exportKind" value="commandes"> Commandes de liqueurs</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Période</legend>
+      <div class="export__options">
+        <label class="export__option"><input type="radio" name="exportPeriod" value="day"> Un jour</label>
+        <label class="export__option"><input type="radio" name="exportPeriod" value="week"> Une semaine</label>
+        <label class="export__option"><input type="radio" name="exportPeriod" value="month" checked> Un mois</label>
+        <label class="export__option"><input type="radio" name="exportPeriod" value="all"> Tout l'historique</label>
+      </div>
+      <div class="export__pick" id="exportPick">
+        <label for="exportDate" id="exportDateLabel">Jour</label>
+        <input class="export__month" type="date" id="exportDate">
+        <label class="visually-hidden" for="exportMonth">Mois à exporter</label>
+        <input class="export__month" type="month" id="exportMonth">
+        <span class="export__week" id="exportWeek"></span>
+      </div>
+      <p class="export__hint">Réservations : selon la date du repas. Commandes : selon la date de la commande.</p>
+    </fieldset>
+
+    <div class="export__actions">
+      <button class="btn btn--dark" id="exportPdf" type="button">Rapport PDF</button>
+      <p class="export__hint">S'ouvre dans la fenêtre d'impression : choisissez « Enregistrer au format PDF » pour garder le fichier.</p>
+      <button class="btn btn--ghost" id="exportXlsx" type="button">Fichier Excel</button>
+    </div>
+    <p class="export__status" id="exportStatus" role="status" aria-live="polite"></p>
+    <button class="export__close" id="exportClose" type="button">Fermer</button>
+  </div>
+</dialog>
+
 <script src="assets/js/config.js?v=20261217a"></script>
 <script src="assets/js/admin.js?v=20261217a"></script>
 <script src="assets/js/admin-commandes.js?v=20261218a"></script>
+<script src="assets/js/admin-export.js?v=20261219a"></script>
 </body>
 </html>

@@ -1,0 +1,219 @@
+/* ==========================================================================
+   AXWEVI : Export (fenêtre de choix et rapport imprimable)
+   Dépend de tokens.css et admin.css (chargés avant).
+   ========================================================================== */
+
+/* --- Fenêtre « Exporter » ------------------------------------------------- */
+
+.export {
+  width: min(460px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--cream-50);
+  color: var(--ink-600);
+  box-shadow: var(--shadow-lg);
+}
+.export::backdrop { background: rgba(42, 28, 20, 0.45); }
+
+.export__body { padding: 28px 28px 24px; }
+
+.export h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.export__intro { margin: 0 0 20px; font-size: var(--step--1); }
+
+.export fieldset { margin: 0 0 18px; padding: 0; border: 0; }
+.export legend {
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-900);
+}
+
+.export__options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.export__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--step--1);
+  cursor: pointer;
+}
+.export__option:has(input:checked) {
+  background: var(--ink-900);
+  border-color: var(--ink-900);
+  color: var(--cream-50);
+}
+.export__option input { accent-color: var(--terracotta-700); margin: 0; }
+
+.export__month {
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--ink-900);
+}
+
+.export__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+  font-size: var(--step--1);
+}
+.export__pick[hidden] { display: none; }
+.export__pick [hidden] { display: none; }
+.export__week { color: var(--ink-600); }
+.export fieldset .export__hint { margin-top: 8px; }
+
+.export__actions { display: grid; gap: 10px; margin-top: 6px; }
+.export__actions .btn { width: 100%; padding: 14px 20px; }
+.export__actions .btn--ghost { background: transparent; }
+.export__actions button[disabled] { opacity: 0.55; cursor: wait; }
+
+.export__hint { margin: 2px 0 0; font-size: 0.8rem; color: var(--ink-400); }
+
+.export__status { min-height: 1.4em; margin: 12px 0 0; font-size: var(--step--1); }
+.export__status.is-error { color: var(--err); }
+
+.export__close {
+  display: block;
+  margin: 14px auto 0;
+  padding: 6px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--ink-600);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* --- Rapport imprimable --------------------------------------------------- */
+
+.report { display: none; }
+
+@page {
+  size: A4;
+  margin: 14mm 13mm 18mm;
+  @bottom-left {
+    content: "Axwevi · Document interne";
+    font-family: 'Jost', sans-serif;
+    font-size: 8pt;
+    color: #8a7263;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " sur " counter(pages);
+    font-family: 'Jost', sans-serif;
+    font-size: 8pt;
+    color: #8a7263;
+  }
+}
+
+@media print {
+  body { background: #fff !important; min-height: 0; }
+  body > *:not(.report) { display: none !important; }
+
+  .report {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 9.5pt;
+    line-height: 1.45;
+    color: var(--ink-900);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .report__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 10px;
+    border-bottom: 1.5pt solid var(--ink-900);
+  }
+  .report__mark {
+    font-family: var(--font-display);
+    font-size: 19pt;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+  }
+  .report__tag { font-family: var(--font-display); font-style: italic; font-size: 9pt; color: var(--terracotta-700); }
+  .report__meta { text-align: right; font-size: 8.5pt; color: var(--ink-600); }
+
+  .report__title {
+    margin: 18px 0 2px;
+    font-family: var(--font-display);
+    font-size: 22pt;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--ink-900);
+  }
+  .report__period { margin: 0 0 14px; font-size: 11pt; font-weight: 500; color: var(--terracotta-700); }
+
+  .report__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .report__stat { padding: 9px 11px; background: var(--cream-100); border-radius: 4px; }
+  .report__stat-value { font-family: var(--font-display); font-size: 14pt; font-weight: 600; line-height: 1.2; }
+  .report__stat-label { font-size: 7.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-600); }
+
+  .report__split { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 9px 0 14px; font-size: 8.5pt; color: var(--ink-600); }
+  .report__split p { margin: 0; }
+
+  .report__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .report__table thead { display: table-header-group; }
+  .report__table th {
+    padding: 7px 6px;
+    background: var(--ink-900);
+    color: var(--cream-50);
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .report__table td {
+    padding: 6px 5px;
+    font-size: 9pt;
+    border-bottom: 0.6pt solid #e3d5bf;
+    vertical-align: top;
+  }
+  .report__table tr { break-inside: avoid; }
+  .report__table tbody tr:nth-child(even) td { background: #fbf7f0; }
+  .report__table .num { text-align: right; }
+  .report__table .nowrap { white-space: nowrap; }
+  .report__table .strong { font-weight: 500; }
+  .report__sub { display: block; font-weight: 400; font-size: 8pt; color: var(--ink-600); }
+
+  .report__statut { white-space: nowrap; font-weight: 500; }
+  .report__statut::before {
+    content: "";
+    display: inline-block;
+    width: 6px; height: 6px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--warn);
+    vertical-align: 1px;
+  }
+  .report__statut--confirmee::before,
+  .report__statut--livree::before { background: var(--ok); }
+  .report__statut--refusee::before,
+  .report__statut--annulee::before { background: var(--ink-400); }
+  .report__statut--refusee,
+  .report__statut--annulee { color: var(--ink-600); }
+
+  .report__empty { padding: 30px 0; text-align: center; font-size: 11pt; color: var(--ink-600); }
+  .report__note { margin: 12px 0 0; font-size: 8pt; color: var(--ink-600); }
+  .report__foot { margin-top: 6px; font-size: 7.5pt; color: var(--ink-400); }
+}
