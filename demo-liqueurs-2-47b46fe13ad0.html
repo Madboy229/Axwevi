@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Démonstration de la boutique des liqueurs artisanales Axwevi : Collection, Edition et Miniature.">
+<meta name="theme-color" content="#5E0E02">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%235E0E02'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F7E2D0' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<title>Axwevi liqueurs, démonstration</title>
+<link rel="stylesheet" href="assets/css/liqueurs-demo2.css?v=20261226a">
+</head>
+<body>
+<div id="site"></div>
+<template id="modele"><div class="ax" style="container-type: inline-size; width: 100%; background: #5E0E02; color: #F7E2D0; font-family: Jost, sans-serif; font-size: 20px; line-height: 1.5">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 20px clamp(20px, 4cqw, 56px)">
+<button onClick="{{ allerAccueil }}" aria-label="Axwevi, retour à l'accueil" style="background: none; border: 0; padding: 0; line-height: 0"><img src="assets/img/liqueurs2/logo.png" alt="" style="width: 178px; height: 56px"></button>
+<nav aria-label="Principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px">
+<button class="lien" onClick="{{ allerAccueil }}" style="background: none; border: 0; color: #F7E2D0; min-height: 44px; padding: 0">Les liqueurs</button>
+<button onClick="{{ allerPanier }}" style="background: #F7E2D0; border: 0; border-radius: 4px; color: #3A0A08; min-height: 44px; padding: 0 20px; font-weight: 500">Panier ({{ nb }})</button>
+</nav>
+</header>
+
+<sc-if value="{{ estAccueil }}" hint-placeholder-val="{{ true }}">
+<main>
+<h1 style="margin: 0; padding: clamp(20px, 2.4cqw, 34px) clamp(20px, 4cqw, 56px) clamp(28px, 3.4cqw, 48px); font-weight: 500; font-size: clamp(38px, 5cqw, 72px); line-height: 1.04; letter-spacing: -0.015em; max-width: 1180px; text-wrap: balance">Trois liqueurs artisanales, macérées patiemment au Bénin</h1>
+
+<div class="trio" style="display: flex">
+<sc-for list="{{ bouteilles }}" as="p" hint-placeholder-count="3">
+<button class="volet" onClick="{{ p.ouvrir }}" aria-expanded="{{ p.ouvert }}" style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding: 0; border: 0; background: #3A0A08; color: #F7E2D0; text-align: left">
+<img class="photo" src="{{ p.img }}" alt="{{ p.alt }}" style="display: block; width: 100%; height: 590px; object-fit: cover; object-position: {{ p.cadre }}">
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; padding: 20px 24px 22px"><span style="font-size: 30px; line-height: 1.2; font-weight: 500">{{ p.nom }}</span><span>{{ p.prixTxt }}</span></span>
+</button>
+<div class="tiroir clair" style="width: {{ p.largeur }}; visibility: {{ p.visible }}; flex: none; overflow: hidden; background: #E2A05A; color: #3A0A08">
+<div style="width: 25cqw; height: 100%; box-sizing: border-box; padding: 32px 28px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 500">{{ p.accroche }}</p>
+<p style="margin: 0">{{ p.texte }}</p>
+<p style="margin: 0">{{ p.format }}</p>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px">
+<button class="plein" onClick="{{ p.ajouter }}" style="min-height: 56px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-weight: 500">Ajouter au panier</button>
+<button onClick="{{ p.voir }}" style="min-height: 48px; border: 0; background: none; color: #3A0A08; text-decoration: underline; text-underline-offset: 5px">Voir la bouteille</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: center; padding: clamp(64px, 9cqw, 136px) clamp(20px, 4cqw, 56px)">
+<h2 style="margin: 0; flex: 999 1 560px; min-width: 0; font-weight: 500; font-size: clamp(48px, 8.6cqw, 124px); line-height: 0.98; letter-spacing: -0.025em">Épices, plantes aromatiques, fruits secs</h2>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 18px; font-size: 22px">
+<p style="margin: 0">Les liqueurs Axwévi naissent d'un assemblage subtil d'ingrédients issus du terroir local.</p>
+<p style="margin: 0">Chaque cuvée révèle une signature aromatique singulière, fruit d'une macération patiente et d'un savoir-faire transmis avec exigence.</p>
+</div>
+</section>
+
+<section aria-labelledby="gout" class="clair" style="background: #E2A05A; color: #3A0A08; padding: clamp(56px, 6cqw, 88px) clamp(20px, 4cqw, 56px)">
+<h2 id="gout" style="margin: 0 0 40px; font-size: clamp(32px, 3.4cqw, 48px); line-height: 1.1; font-weight: 500">Laquelle vous ressemble ?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px 72px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<h3 style="margin: 0; font-size: clamp(64px, 8cqw, 116px); line-height: 0.95; font-weight: 500; letter-spacing: -0.025em">Vive</h3>
+<p style="margin: 0; max-width: 460px; font-size: 22px">Des agrumes, une amertume affirmée et de la longueur en bouche.</p>
+<button class="plein" onClick="{{ voirCollection }}" style="min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-weight: 500">Découvrir Collection</button>
+</div>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px">
+<h3 style="margin: 0; font-size: clamp(64px, 8cqw, 116px); line-height: 0.95; font-weight: 500; letter-spacing: -0.025em">Ronde</h3>
+<p style="margin: 0; max-width: 460px; font-size: 22px">Des notes délicates de caramel, une texture généreuse et gourmande.</p>
+<button class="plein" onClick="{{ voirEdition }}" style="min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-weight: 500">Découvrir Edition</button>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="offrir" style="display: flex; flex-wrap: wrap; background: #3A0A08">
+<img class="photo" src="assets/img/liqueurs2/miniature.webp" alt="Bouteille Axwevi Miniature et son verre" style="flex: 1 1 340px; min-width: 0; height: 652px; object-fit: cover; object-position: 30% 85%">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(48px, 6cqw, 88px) clamp(20px, 5cqw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<h2 id="offrir" style="margin: 0; font-size: clamp(38px, 4.4cqw, 64px); line-height: 1.04; font-weight: 500; letter-spacing: -0.015em">Des miniatures pour vos invités</h2>
+<p style="margin: 0; font-size: 22px; max-width: 480px">Mariage, anniversaire, cadeau d'entreprise : choisissez le nombre de bouteilles de 90 ml à offrir.</p>
+<div role="group" aria-label="Nombre de miniatures" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ lots }}" as="l" hint-placeholder-count="4">
+<button onClick="{{ l.choisir }}" aria-pressed="{{ l.actif }}" style="min-width: 72px; min-height: 56px; border: 2px solid #E2A05A; border-radius: 4px; background: {{ l.fond }}; color: {{ l.encre }}; font-size: 22px; font-weight: 500">{{ l.n }}</button>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 40px; line-height: 1; font-weight: 500" aria-live="polite">{{ lotTotal }}</p>
+<button class="plein" onClick="{{ ajouterLot }}" style="align-self: flex-start; min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: #E2A05A; color: #3A0A08; font-weight: 500">Ajouter {{ lot }} miniatures</button>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ estProduit }}" hint-placeholder-val="{{ false }}">
+<main class="clair" style="background: #E2A05A; color: #3A0A08">
+<div style="display: flex; flex-wrap: wrap">
+<img src="{{ produit.img }}" alt="{{ produit.alt }}" style="flex: 1 1 340px; min-width: 0; height: 800px; object-fit: cover; object-position: {{ produit.cadrePage }}">
+<div style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: clamp(40px, 5cqw, 72px) clamp(20px, 5cqw, 72px); display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<h1 style="margin: 0; font-size: clamp(56px, 7.4cqw, 108px); line-height: 0.95; font-weight: 500; letter-spacing: -0.025em">{{ produit.nom }}</h1>
+<p style="margin: 0; font-size: 26px">{{ produit.format }}</p>
+<p style="margin: 0; font-size: 22px; max-width: 520px">{{ produit.texte }}</p>
+<p style="margin: 0; font-size: 22px; max-width: 520px">{{ produit.texte2 }}</p>
+<p style="margin: 8px 0 0; font-size: 44px; line-height: 1; font-weight: 500">{{ produit.prixTxt }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="display: flex; align-items: center; border: 2px solid #3A0A08; border-radius: 4px">
+<button onClick="{{ moins }}" aria-label="Une bouteille de moins" style="width: 52px; height: 54px; border: 0; background: none; color: #3A0A08; font-size: 26px">−</button>
+<span aria-live="polite" style="min-width: 36px; text-align: center; font-size: 22px; font-weight: 500">{{ qte }}</span>
+<button onClick="{{ plus }}" aria-label="Une bouteille de plus" style="width: 52px; height: 54px; border: 0; background: none; color: #3A0A08; font-size: 26px">+</button>
+</div>
+<button class="plein" onClick="{{ ajouterProduit }}" style="flex: 1 1 220px; max-width: 340px; min-height: 58px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-weight: 500">Ajouter au panier</button>
+</div>
+<p style="margin: 0">Degré d'alcool : [À COMPLÉTER]</p>
+</div>
+</div>
+<section aria-labelledby="autres" style="background: #5E0E02; color: #F7E2D0; padding: 44px clamp(20px, 4cqw, 56px)">
+<h2 id="autres" style="margin: 0 0 20px; font-size: 28px; font-weight: 500">Les autres bouteilles</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{ autres }}" as="a" hint-placeholder-count="2">
+<button onClick="{{ a.voir }}" style="flex: 1 1 320px; display: flex; align-items: center; gap: 24px; padding: 0; border: 0; background: #3A0A08; color: #F7E2D0; text-align: left">
+<img src="{{ a.img }}" alt="" style="width: 132px; height: 160px; object-fit: cover; object-position: {{ a.cadreMini }}">
+<span style="display: flex; flex-direction: column"><span style="font-size: 30px; line-height: 1.2; font-weight: 500">{{ a.nom }}</span><span>{{ a.format }}</span><span>{{ a.prixTxt }}</span></span>
+</button>
+</sc-for>
+</div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{ estPanier }}" hint-placeholder-val="{{ false }}">
+<main class="clair" style="background: #F6D9BC; color: #3A0A08; padding: clamp(40px, 5cqw, 72px) clamp(20px, 4cqw, 56px)">
+<h1 style="margin: 0 0 40px; font-size: clamp(44px, 5.6cqw, 80px); line-height: 1; font-weight: 500; letter-spacing: -0.02em">Votre commande</h1>
+<sc-if value="{{ vide }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 24px; font-size: 22px">Votre panier est vide. Trois liqueurs vous attendent.</p>
+<button class="plein" onClick="{{ allerAccueil }}" style="min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-weight: 500">Voir les liqueurs</button>
+</sc-if>
+<sc-if value="{{ rempli }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0">
+<sc-for list="{{ lignes }}" as="g" hint-placeholder-count="2">
+<div style="display: flex; gap: 20px; padding: 0 0 24px; margin: 0 0 24px; border-bottom: 2px solid #3A0A08">
+<img src="{{ g.img }}" alt="" style="flex: none; width: 104px; height: 136px; object-fit: cover; object-position: {{ g.cadreMini }}">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 16px; font-size: 26px; line-height: 1.25; font-weight: 500"><span>{{ g.nom }}</span><span>{{ g.sousTotal }}</span></div>
+<span>{{ g.format }}</span>
+<div style="display: flex; align-items: center; margin-top: auto">
+<button onClick="{{ g.moins }}" aria-label="{{ g.moinsLabel }}" style="width: 44px; height: 44px; border: 2px solid #3A0A08; border-radius: 4px; background: none; color: #3A0A08; font-size: 22px; line-height: 1">−</button>
+<span style="min-width: 48px; text-align: center; font-weight: 500">{{ g.n }}</span>
+<button onClick="{{ g.plus }}" aria-label="{{ g.plusLabel }}" style="width: 44px; height: 44px; border: 2px solid #3A0A08; border-radius: 4px; background: none; color: #3A0A08; font-size: 22px; line-height: 1">+</button>
+</div>
+</div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; font-weight: 500"><span style="font-size: 26px">Total des bouteilles</span><span style="font-size: 40px; line-height: 1.2">{{ total }}</span></div>
+<p style="margin: 8px 0 0">Frais de livraison : [À COMPLÉTER]</p>
+</div>
+<form onSubmit="{{ commander }}" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Nom et prénom<input required name="nom" autocomplete="name" style="min-height: 54px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 2px solid #3A0A08; border-radius: 4px; background: #FFF4EA; color: #3A0A08; font: inherit; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Téléphone (WhatsApp)<input required name="tel" type="tel" autocomplete="tel" style="min-height: 54px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 2px solid #3A0A08; border-radius: 4px; background: #FFF4EA; color: #3A0A08; font: inherit; font-weight: 400"></label>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; font-weight: 500">Réception</legend>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px"><input type="radio" name="reception" checked="{{ livraison }}" onChange="{{ choisirLivraison }}" style="width: 22px; height: 22px; margin: 0; accent-color: #8A1A05">Livraison à Cotonou</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px"><input type="radio" name="reception" checked="{{ retrait }}" onChange="{{ choisirRetrait }}" style="width: 22px; height: 22px; margin: 0; accent-color: #8A1A05">Retrait au restaurant, Saint Michel</label>
+</fieldset>
+<sc-if value="{{ livraison }}" hint-placeholder-val="{{ true }}">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 500">Quartier et repère<input required name="adresse" style="min-height: 54px; box-sizing: border-box; width: 100%; padding: 0 16px; border: 2px solid #3A0A08; border-radius: 4px; background: #FFF4EA; color: #3A0A08; font: inherit; font-weight: 400"></label>
+</sc-if>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; font-weight: 500">Paiement</legend>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px"><input type="radio" name="paiement" defaultChecked="{{ true }}" style="width: 22px; height: 22px; margin: 0; accent-color: #8A1A05">Mobile Money</label>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px"><input type="radio" name="paiement" style="width: 22px; height: 22px; margin: 0; accent-color: #8A1A05">En espèces à la réception</label>
+</fieldset>
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px"><input required type="checkbox" name="age" style="flex: none; width: 22px; height: 22px; margin: 0; accent-color: #8A1A05">J'ai l'âge légal pour acheter de l'alcool</label>
+<button class="plein" type="submit" style="min-height: 62px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-size: 22px; font-weight: 500">Commander pour {{ total }}</button>
+<p style="margin: 0; font-size: 15px; opacity: .8">Version de démonstration : aucune commande n'est réellement envoyée.</p>
+</form>
+</div>
+</sc-if>
+</main>
+</sc-if>
+
+<sc-if value="{{ estMerci }}" hint-placeholder-val="{{ false }}">
+<main class="clair" style="background: #E2A05A; color: #3A0A08; padding: clamp(72px, 10cqw, 150px) clamp(20px, 4cqw, 56px); display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<h1 style="margin: 0; font-size: clamp(52px, 8cqw, 116px); line-height: 0.98; font-weight: 500; letter-spacing: -0.025em">Commande reçue</h1>
+<p style="margin: 0; font-size: 24px; max-width: 600px">Nous vous écrivons sur WhatsApp pour confirmer la réception et le paiement de {{ totalCommande }}.</p>
+<button class="plein" onClick="{{ allerAccueil }}" style="min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: #5E0E02; color: #F7E2D0; font-weight: 500">Retour aux liqueurs</button>
+</main>
+</sc-if>
+
+<footer style="display: flex; flex-wrap: wrap; gap: 32px 72px; padding: 56px clamp(20px, 4cqw, 56px)">
+<p style="margin: 0; flex: 1 1 260px">Restaurant Axwevi<br>Saint Michel, Cotonou, Bénin</p>
+<p style="margin: 0; flex: 1 1 260px">Téléphone et WhatsApp : [À COMPLÉTER]<br>Instagram : [À COMPLÉTER]</p>
+<p style="margin: 0; flex: 1 1 300px">Vente interdite aux mineurs. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+</footer>
+</div></template>
+<script src="assets/js/liqueurs-demo2.js?v=20261226a"></script>
+</body>
+</html>

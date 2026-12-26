@@ -1,0 +1,17 @@
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(../fonts/jost-400.woff2)}@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(../fonts/jost-500.woff2)}
+body{margin:0}
+a{color:inherit}a:hover{color:inherit;text-decoration-thickness:2px}
+.ax button{font:inherit;cursor:pointer}
+.ax button:focus-visible,.ax a:focus-visible,.ax input:focus-visible{outline:3px solid #E2A05A;outline-offset:3px}
+.ax .clair button:focus-visible,.ax .clair input:focus-visible{outline-color:#8A1A05}
+.ax .plein:hover{filter:brightness(1.15)}
+.ax .tiroir{transition:width .45s cubic-bezier(.2,.7,.2,1)}
+@container (max-width:760px){
+.ax .trio{flex-direction:column}
+.ax .volet{flex:none!important;width:100%!important}
+.ax .tiroir{width:100%!important;visibility:visible!important}
+.ax .tiroir>div{width:100%!important}
+.ax .photo{height:420px!important}
+.ax .lien{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ax .tiroir{transition:none}}
